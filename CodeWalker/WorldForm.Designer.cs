@@ -49,6 +49,7 @@ namespace CodeWalker
             this.ViewWorldTabPage = new System.Windows.Forms.TabPage();
             this.WorldBlockVanillaSelectionCheckBox = new System.Windows.Forms.CheckBox();
             this.WorldRoxwoodCheckBox = new System.Windows.Forms.CheckBox();
+            this.WorldHideNorthYanktonCheckBox = new System.Windows.Forms.CheckBox();
             this.WorldLasVenturasCheckBox = new System.Windows.Forms.CheckBox();
             this.WorldCustomBackdropsButton = new System.Windows.Forms.Button();
             this.WorldMapPackStatusLabel = new System.Windows.Forms.Label();
@@ -591,6 +592,7 @@ namespace CodeWalker
             // 
             this.ViewWorldTabPage.Controls.Add(this.WorldBlockVanillaSelectionCheckBox);
             this.ViewWorldTabPage.Controls.Add(this.WorldRoxwoodCheckBox);
+            this.ViewWorldTabPage.Controls.Add(this.WorldHideNorthYanktonCheckBox);
             this.ViewWorldTabPage.Controls.Add(this.WorldLasVenturasCheckBox);
             this.ViewWorldTabPage.Controls.Add(this.WorldCustomBackdropsButton);
             this.ViewWorldTabPage.Controls.Add(this.WorldMapPackStatusLabel);
@@ -628,6 +630,19 @@ namespace CodeWalker
             this.WorldBlockVanillaSelectionCheckBox.UseVisualStyleBackColor = true;
             this.WorldBlockVanillaSelectionCheckBox.CheckedChanged += new System.EventHandler(this.WorldBlockVanillaSelectionCheckBox_CheckedChanged);
             //
+            // WorldHideNorthYanktonCheckBox
+            // 
+            this.WorldHideNorthYanktonCheckBox.AutoSize = true;
+            this.WorldHideNorthYanktonCheckBox.Checked = true;
+            this.WorldHideNorthYanktonCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.WorldHideNorthYanktonCheckBox.Location = new System.Drawing.Point(6, 159);
+            this.WorldHideNorthYanktonCheckBox.Name = "WorldHideNorthYanktonCheckBox";
+            this.WorldHideNorthYanktonCheckBox.Size = new System.Drawing.Size(119, 17);
+            this.WorldHideNorthYanktonCheckBox.TabIndex = 75;
+            this.WorldHideNorthYanktonCheckBox.Text = "Hide North Yankton";
+            this.WorldHideNorthYanktonCheckBox.UseVisualStyleBackColor = true;
+            this.WorldHideNorthYanktonCheckBox.CheckedChanged += new System.EventHandler(this.WorldHideNorthYanktonCheckBox_CheckedChanged);
+            // 
             // WorldRoxwoodCheckBox
             //
             this.WorldRoxwoodCheckBox.AutoSize = true;
@@ -4150,6 +4165,7 @@ namespace CodeWalker
         private System.Windows.Forms.CheckBox WorldScriptedYmapsCheckBox;
         private System.Windows.Forms.CheckBox WorldBlockVanillaSelectionCheckBox;
         private System.Windows.Forms.CheckBox WorldRoxwoodCheckBox;
+        private System.Windows.Forms.CheckBox WorldHideNorthYanktonCheckBox;
         private System.Windows.Forms.CheckBox WorldLasVenturasCheckBox;
         private System.Windows.Forms.Button WorldCustomBackdropsButton;
         private System.Windows.Forms.Label WorldMapPackStatusLabel;

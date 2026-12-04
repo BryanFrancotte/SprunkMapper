@@ -1034,5 +1034,17 @@ namespace CodeWalker.Properties {
                 this["UpgradeRequired"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool HideNorthYankton {
+            get {
+                return ((bool)(this["HideNorthYankton"]));
+            }
+            set {
+                this["HideNorthYankton"] = value;
+            }
+        }
     }
 }

@@ -4914,6 +4914,8 @@ namespace CodeWalker
             BoundsRangeTrackBar.Value = s.BoundsRange;
             ErrorConsoleCheckBox.Checked = s.ShowErrorConsole;
             StatusBarCheckBox.Checked = s.ShowStatusBar;
+            WorldHideNorthYanktonCheckBox.Checked = s.HideNorthYankton;
+            space.HideNorthYankton = s.HideNorthYankton;
             SnapGridSizeUpDown.Value = (decimal)s.SnapGridSize;
             SetRotationSnapping(s.SnapRotationDegrees);
             TimeOfDayTrackBar.Value = s.TimeOfDay;
@@ -4964,6 +4966,7 @@ namespace CodeWalker
             s.BoundsRange = BoundsRangeTrackBar.Value;
             s.ShowErrorConsole = ErrorConsoleCheckBox.Checked;
             s.ShowStatusBar = StatusBarCheckBox.Checked;
+            s.HideNorthYankton = WorldHideNorthYanktonCheckBox.Checked;
             s.SnapRotationDegrees = (float)SnapAngleUpDown.Value;
             s.SnapGridSize = (float)SnapGridSizeUpDown.Value;
             s.LODLights = LODLightsCheckBox.Checked;
@@ -7703,6 +7706,12 @@ namespace CodeWalker
         private void WorldScriptedYmapsCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             Renderer.ShowScriptedYmaps = WorldScriptedYmapsCheckBox.Checked;
+        }
+
+        private void WorldHideNorthYanktonCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            //North Yankton overlaps Cayo Perico; hiding it leaves Cayo (and everything else) untouched
+            space.HideNorthYankton = WorldHideNorthYanktonCheckBox.Checked;
         }
 
         private void WorldBlockVanillaSelectionCheckBox_CheckedChanged(object sender, EventArgs e)

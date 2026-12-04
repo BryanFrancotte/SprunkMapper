@@ -37,6 +37,12 @@ namespace CodeWalker.World
 
         public bool Inited = false;
 
+        //North Yankton (the prologue map) sits on top of Cayo Perico. The game only streams it when a script asks,
+        //so it can be hidden here without touching Cayo: its ymaps/ybns all live under levels\gta5\_prologue\.
+        public volatile bool HideNorthYankton = false;
+        private HashSet<uint> northYanktonYmaps = new HashSet<uint>(); //replaced whole by Init, read by the render thread
+        private HashSet<uint> northYanktonBounds = new HashSet<uint>();
+
 
         public SpaceNodeGrid NodeGrid;
         private Dictionary<uint, YndFile> AllYnds = new Dictionary<uint, YndFile>();
@@ -63,6 +69,8 @@ namespace CodeWalker.World
             updateStatus("Scanning caches...");
 
             InitCacheData();
+
+            InitNorthYankton();
 
 
             updateStatus("Building map data store...");
@@ -1115,8 +1123,40 @@ namespace CodeWalker.World
 
 
 
+        private void InitNorthYankton()
+        {
+            var ymaps = new HashSet<uint>();
+            var bounds = new HashSet<uint>();
+            foreach (var kvp in GameFileCache.YmapDict)
+            {
+                if (IsNorthYanktonPath(kvp.Value?.Path)) ymaps.Add(kvp.Key);
+            }
+            foreach (var kvp in GameFileCache.YbnDict)
+            {
+                if (IsNorthYanktonPath(kvp.Value?.Path)) bounds.Add(kvp.Key);
+            }
+            northYanktonYmaps = ymaps;
+            northYanktonBounds = bounds;
+        }
+
+        private static bool IsNorthYanktonPath(string path)
+        {
+            return (path != null) && (path.IndexOf(@"\levels\gta5\_prologue\",StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        public bool IsNorthYanktonYmap(uint ymaphash)
+        {
+            return northYanktonYmaps.Contains(ymaphash);
+        }
+
+        private bool IsBoundsHidden(uint ybnhash)
+        {
+            return HideNorthYankton && northYanktonBounds.Contains(ybnhash);
+        }
+
         private bool IsYmapAvailable(uint ymaphash, int hour, MetaHash weather)
         {
+            if (HideNorthYankton && northYanktonYmaps.Contains(ymaphash)) return false;
             MetaHash ymapname = new MetaHash(ymaphash);
             uint ymaptime;
             MetaHash[] weathers;
@@ -1184,7 +1224,17 @@ namespace CodeWalker.World
             var min = pos - dist;
             var max = pos + dist;
             var items = BoundsStore.GetItems(ref min, ref max, layers);
-            boundslist.AddRange(items);
+            if (HideNorthYankton)
+            {
+                foreach (var item in items)
+                {
+                    if (!IsBoundsHidden(item.Name)) boundslist.Add(item);
+                }
+            }
+            else
+            {
+                boundslist.AddRange(items);
+            }
         }
 
 
@@ -1255,6 +1305,8 @@ namespace CodeWalker.World
             for (int i = 0; i < boundslist.Count; i++)
             {
                 var bound = boundslist[i];
+                if (IsBoundsHidden(bound.Name))
+                { continue; }
                 box.Minimum = bound.Min;
                 box.Maximum = bound.Max;
                 if (ray.Intersects(ref box, out boxhitdisttest))
@@ -1515,6 +1567,8 @@ namespace CodeWalker.World
             for (int i = 0; i < boundslist.Count; i++)
             {
                 var bound = boundslist[i];
+                if (IsBoundsHidden(bound.Name))
+                { continue; }
                 box.Minimum = bound.Min;
                 box.Maximum = bound.Max;
                 if (sph.Intersects(ref box))
